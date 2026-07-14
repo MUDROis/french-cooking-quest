@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crazy Chef 🍳</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🍳 Crazy Chef</h1>
+        <p class="subtitle">Tap, Listen, Cook!</p>
+    </header>
+
+    <main id="app">
+        <!-- МЕНЮ -->
+        <div id="menu-screen" class="screen active">
+            <h2>Ton défi, chef!</h2>
+            <div class="menu-grid">
+                <button class="btn menu-btn" onclick="startGame(1)">
+                    <span class="btn-icon">👂</span>
+                    <span class="btn-label">Listen & Learn</span>
+                    <span class="btn-desc">Flashcards — tap to hear</span>
+                </button>
+                <button class="btn menu-btn" onclick="startGame(2)">
+                    <span class="btn-icon">⚡</span>
+                    <span class="btn-label">Speed Quiz</span>
+                    <span class="btn-desc">10 rounds — how fast?</span>
+                </button>
+                <button class="btn menu-btn" onclick="startGame(3)">
+                    <span class="btn-icon">🍳</span>
+                    <span class="btn-label">Mystery Recipe</span>
+                    <span class="btn-desc">Pick words → cook a dish!</span>
+                </button>
+            </div>
+            <div class="vocab-preview">
+                <h3>📚 Vocabulary: 16 words</h3>
+                <div class="vocab-tags" id="vocab-tags"></div>
+            </div>
+        </div>
+
+        <!-- ИГРА 1: КАРТОЧКИ -->
+        <div id="game1-screen" class="screen">
+            <h2>Tap to hear & flip!</h2>
+            <div id="card-progress" class="progress-text"></div>
+            <div id="flashcard" class="card" onclick="flipCard()">
+                <div class="card-inner">
+                    <div class="card-front" id="card-front"></div>
+                    <div class="card-back" id="card-back"></div>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn secondary" onclick="nextCard()">Next ➡️</button>
+                <button class="btn outline" onclick="showMenu()">🏠 Menu</button>
+            </div>
+        </div>
+
+        <!-- ИГРА 2: КВИЗ -->
+        <div id="game2-screen" class="screen">
+            <h2>⚡ Speed Quiz</h2>
+            <div id="quiz-progress" class="progress-text"></div>
+            <h3 id="quiz-question">Loading...</h3>
+            <div id="quiz-options" class="options-grid"></div>
+            <p id="quiz-feedback" class="feedback"></p>
+            <div id="quiz-score"></div>
+            <button class="btn outline" onclick="showMenu()">🏠 Menu</button>
+        </div>
+
+        <!-- ИГРА 3: РЕЦЕПТ-БИЛДЕР -->
+        <div id="game3-screen" class="screen">
+            <h2>🍳 Mystery Recipe</h2>
+            <div id="recipe-builder"></div>
+            <div class="btn-row" id="recipe-actions" style="display:none;">
+                <button class="btn" onclick="speakAllRecipe()">🔊 Hear it all</button>
+                <button class="btn secondary" onclick="initRecipeBuilder()">🔄 New Recipe</button>
+            </div>
+            <button class="btn outline" onclick="showMenu()">🏠 Menu</button>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Превью словаря в меню
+        (function() {
+            const types = { ing: '🥫 Ingredients', verb: '👨‍🍳 Verbs', taste: '👅 Tastes' };
+            const tags = document.getElementById('vocab-tags');
+            if (!tags) return;
+            Object.entries(types).forEach(([key, label]) => {
+                const n = vocab.filter(v => v.type === key).length;
+                const s = document.createElement('span');
+                s.className = 'tag';
+                s.textContent = `${label}: ${n}`;
+                tags.appendChild(s);
+            });
+        })();
+    </script>
+</body>
+</html>
